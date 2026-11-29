@@ -487,13 +487,13 @@ function showWrongAnswerButtons() {
     actionButtons.innerHTML = "";
 
     const retryButton = createActionButton(
-        "🔄 Rearrange Kural",
+        "🔄 மீண்டும் முயற்சி செய் ",
         "#218838",
         rearrangeKural
     );
 
     const homeButton = createActionButton(
-        "🏠 Go to Home",
+        "🏠 முகப்புப் பக்கத்திற்குச் செல் ",
         "#8B1E3F",
         function () {
             window.location.href = "index.html";
