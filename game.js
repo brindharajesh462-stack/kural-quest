@@ -357,47 +357,155 @@ const wordTiles = document.getElementById("wordTiles");
 const answerArea = document.getElementById("answerArea");
 const result = document.getElementById("result");
 const checkButton = document.getElementById("checkAnswer");
+const kuralNumber = document.getElementById("kuralNumber");
 
 
 // =====================================
 // DISPLAY KURAL NUMBER
 // =====================================
 
-document.getElementById("kuralNumber").innerText =
+kuralNumber.innerText =
     "திருக்குறள் எண்: " + selectedKural.number;
+
+
+// =====================================
+// CREATE ACTION BUTTON AREA
+// =====================================
+
+const actionButtons = document.createElement("div");
+
+actionButtons.style.display = "none";
+actionButtons.style.justifyContent = "center";
+actionButtons.style.alignItems = "center";
+actionButtons.style.flexWrap = "wrap";
+actionButtons.style.gap = "12px";
+actionButtons.style.marginTop = "20px";
+
+result.insertAdjacentElement("afterend", actionButtons);
+
+
+// =====================================
+// CREATE ACTION BUTTON
+// =====================================
+
+function createActionButton(text, backgroundColor, clickFunction) {
+
+    const button = document.createElement("button");
+
+    button.innerText = text;
+    button.type = "button";
+
+    button.style.padding = "12px 22px";
+    button.style.border = "none";
+    button.style.borderRadius = "10px";
+    button.style.backgroundColor = backgroundColor;
+    button.style.color = "white";
+    button.style.fontSize = "16px";
+    button.style.fontWeight = "bold";
+    button.style.cursor = "pointer";
+
+    button.addEventListener("click", clickFunction);
+
+    return button;
+}
 
 
 // =====================================
 // DISPLAY WORD TILES
 // =====================================
 
-const shuffledWords = shuffleWords(selectedKural.words);
+function displayWordTiles() {
 
-shuffledWords.forEach((word) => {
+    wordTiles.innerHTML = "";
+    answerArea.innerHTML = "";
 
-    const tile = document.createElement("button");
+    const shuffledWords = shuffleWords(selectedKural.words);
 
-    tile.innerText = word;
-    tile.classList.add("word-tile");
-    tile.type = "button";
+    shuffledWords.forEach((word) => {
 
-    tile.addEventListener("click", function () {
+        const tile = document.createElement("button");
 
-        if (checkButton.disabled) {
-            return;
-        }
+        tile.innerText = word;
+        tile.classList.add("word-tile");
+        tile.type = "button";
 
-        if (tile.parentElement === wordTiles) {
-            answerArea.appendChild(tile);
-        } else {
-            wordTiles.appendChild(tile);
-        }
+        tile.addEventListener("click", function () {
 
-        result.innerText = "";
+            if (checkButton.disabled) {
+                return;
+            }
+
+            if (tile.parentElement === wordTiles) {
+                answerArea.appendChild(tile);
+            } else {
+                wordTiles.appendChild(tile);
+            }
+
+            result.innerText = "";
+
+            actionButtons.style.display = "none";
+
+        });
+
+        wordTiles.appendChild(tile);
+
     });
 
-    wordTiles.appendChild(tile);
-});
+}
+
+
+// =====================================
+// FIRST DISPLAY
+// =====================================
+
+displayWordTiles();
+
+
+// =====================================
+// REARRANGE SAME KURAL
+// =====================================
+
+function rearrangeKural() {
+
+    result.innerText = "";
+    actionButtons.style.display = "none";
+
+    checkButton.disabled = false;
+
+    // Same Kural - shuffle the words again
+    displayWordTiles();
+
+}
+
+
+// =====================================
+// SHOW WRONG ANSWER BUTTONS
+// =====================================
+
+function showWrongAnswerButtons() {
+
+    actionButtons.innerHTML = "";
+
+    const retryButton = createActionButton(
+        "🔄 Rearrange Kural",
+        "#218838",
+        rearrangeKural
+    );
+
+    const homeButton = createActionButton(
+        "🏠 Go to Home",
+        "#8B1E3F",
+        function () {
+            window.location.href = "index.html";
+        }
+    );
+
+    actionButtons.appendChild(retryButton);
+    actionButtons.appendChild(homeButton);
+
+    actionButtons.style.display = "flex";
+
+}
 
 
 // =====================================
@@ -411,15 +519,22 @@ checkButton.addEventListener("click", function () {
 
     const correctAnswer = selectedKural.words;
 
+
+    // Check whether all words are selected
     if (userAnswer.length !== correctAnswer.length) {
 
         result.innerText =
             "முதலில் அனைத்து சொற்களையும் தேர்வு செய்!";
 
         result.style.color = "red";
+
+        actionButtons.style.display = "none";
+
         return;
     }
 
+
+    // Check correct order
     const isCorrect = userAnswer.every((word, index) => {
         return word === correctAnswer[index];
     });
@@ -427,10 +542,17 @@ checkButton.addEventListener("click", function () {
 
     if (isCorrect) {
 
+        // =====================================
+        // CORRECT ANSWER
+        // =====================================
+
         result.innerText = "🎉 அருமை! சரியான விடை!";
         result.style.color = "green";
 
         checkButton.disabled = true;
+
+        actionButtons.style.display = "none";
+
 
         // Disable all word tiles
         Array.from(wordTiles.children).forEach(tile => {
@@ -475,12 +597,20 @@ checkButton.addEventListener("click", function () {
             window.location.href = "name.html";
         }, 1000);
 
+
     } else {
+
+        // =====================================
+        // WRONG ANSWER
+        // =====================================
 
         result.innerText =
             "❌ தவறான வரிசை! மீண்டும் முயற்சி செய்!";
 
         result.style.color = "red";
+
+        showWrongAnswerButtons();
+
     }
 
 });
