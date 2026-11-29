@@ -1,0 +1,1058 @@
+/* =========================================
+   KURAL QUEST
+   TRADITIONAL TAMIL TEMPLE THEME
+========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    min-height: 100%;
+}
+
+body {
+    font-family: "Noto Sans Tamil", Arial, sans-serif;
+    min-height: 100%;
+}
+
+/* =========================================
+   COMMON COLOURS
+========================================= */
+
+:root {
+    --maroon: #641e32;
+    --deep-maroon: #421321;
+    --gold: #c99a3b;
+    --light-gold: #e8c878;
+    --cream: #fff5df;
+    --parchment: #f5e5c4;
+    --brown: #593923;
+    --green: #38583d;
+}
+
+/* =========================================
+   HOME PAGE
+========================================= */
+
+.home {
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100dvh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background:
+        radial-gradient(circle at center, #8d4b42, transparent 65%),
+        linear-gradient(135deg, #421321, #641e32, #35101e);
+}
+
+.poster-container {
+    position: relative;
+
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.home-image {
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+    object-position: center;
+
+    display: block;
+}
+
+.start-button {
+    position: absolute;
+
+    top: 78%;
+    left: 50%;
+
+    transform: translate(-50%, -50%);
+
+    width: 25%;
+    height: 12%;
+
+    background: transparent;
+    border: none;
+    border-radius: 40px;
+
+    cursor: pointer;
+}
+
+/* =========================================
+   GAME PAGE BACKGROUND
+========================================= */
+
+.game-body {
+    min-height: 100vh;
+    height: auto;
+
+    overflow-x: hidden;
+    overflow-y: auto;
+
+    padding: 20px 0;
+
+    background:
+        radial-gradient(circle at 10% 10%, #d8b66a44, transparent 25%),
+        radial-gradient(circle at 90% 90%, #d8b66a44, transparent 25%),
+        linear-gradient(135deg, #421321, #713044, #4b1b2a);
+}
+
+/* =========================================
+   MAIN GAME CONTAINER
+========================================= */
+
+.game-screen {
+    position: relative;
+
+    width: 90%;
+    max-width: 1100px;
+
+    min-height: 100vh;
+    height: auto;
+
+    margin: 20px auto;
+    padding: 30px;
+
+    background:
+        linear-gradient(135deg, #fff9e9, #f3e2bf);
+
+    border: 5px double var(--gold);
+    border-radius: 25px;
+
+    box-shadow:
+        0 0 0 8px #641e3222,
+        0 10px 30px #00000055;
+
+    text-align: center;
+}
+
+/* Decorative top border */
+
+.game-screen::before {
+    content: "❖  ✦  ❖  ✦  ❖";
+
+    display: block;
+
+    color: var(--gold);
+    font-size: 22px;
+    letter-spacing: 8px;
+
+    margin-bottom: 15px;
+}
+
+/* =========================================
+   GAME HEADER
+========================================= */
+
+.game-header {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.game-header h1 {
+    color: var(--maroon);
+    font-size: 36px;
+    font-weight: bold;
+
+    margin-bottom: 10px;
+}
+
+.game-header h2 {
+    color: var(--brown);
+    font-size: 23px;
+}
+
+/* =========================================
+   KURAL QUESTION SECTION
+========================================= */
+
+.kural-info {
+    background: #f6e8c8;
+
+    border: 3px double var(--gold);
+    border-radius: 18px;
+
+    padding: 25px;
+    margin-bottom: 25px;
+}
+
+.kural-info h3 {
+    color: var(--maroon);
+    font-size: 25px;
+    margin-bottom: 12px;
+}
+
+.kural-info p {
+    color: var(--brown);
+    font-size: 18px;
+    margin-bottom: 20px;
+}
+
+/* =========================================
+   WORD TILES
+========================================= */
+
+.word-tiles {
+    min-height: 110px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: 15px;
+    padding: 20px;
+
+    background: #e9e3cf;
+
+    border: 3px dashed #a58a51;
+    border-radius: 15px;
+}
+
+.word-tile {
+    background: linear-gradient(145deg, #812b40, #57182b);
+    color: #fff5df;
+
+    border: 2px solid var(--gold);
+    border-radius: 12px;
+
+    padding: 12px 22px;
+
+    font-size: 20px;
+    font-weight: bold;
+
+    cursor: pointer;
+
+    box-shadow: 0 4px 8px #00000025;
+
+    transition: 0.2s;
+}
+
+.word-tile:hover:not(:disabled) {
+    background: #a66c24;
+    transform: translateY(-4px);
+}
+
+.word-tile:disabled {
+    opacity: 0.75;
+    cursor: default;
+}
+
+/* =========================================
+   ANSWER SECTION
+========================================= */
+
+.answer-section {
+    background: #fff9eb;
+
+    border: 3px double var(--gold);
+    border-radius: 18px;
+
+    padding: 25px;
+    margin-bottom: 25px;
+}
+
+.answer-section h3 {
+    color: var(--maroon);
+    font-size: 25px;
+    margin-bottom: 20px;
+}
+
+/* =========================================
+   ANSWER AREA
+========================================= */
+
+.answer-area {
+    min-height: 110px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: 15px;
+    padding: 20px;
+
+    background: #eee9d9;
+
+    border: 3px dashed #a58a51;
+    border-radius: 15px;
+
+    margin-bottom: 25px;
+}
+
+/* =========================================
+   CHECK ANSWER BUTTON
+========================================= */
+
+#checkAnswer {
+    background: linear-gradient(135deg, #a77a27, #79501b);
+    color: white;
+
+    border: 2px solid #d5b45e;
+    border-radius: 30px;
+
+    padding: 14px 40px;
+
+    font-size: 22px;
+    font-weight: bold;
+
+    cursor: pointer;
+
+    box-shadow: 0 5px 10px #00000025;
+    transition: 0.2s;
+}
+
+#checkAnswer:hover:not(:disabled) {
+    transform: scale(1.05);
+    background: var(--maroon);
+}
+
+#checkAnswer:disabled {
+    opacity: 0.6;
+    cursor: default;
+}
+
+/* =========================================
+   RESULT MESSAGE
+========================================= */
+
+#result {
+    font-size: 22px;
+    font-weight: bold;
+    margin-top: 20px;
+}
+
+/* =========================================
+   STORY SECTION
+========================================= */
+
+.story-section {
+    margin-top: 35px;
+    padding: 25px;
+
+    background: var(--cream);
+
+    border: 3px double var(--gold);
+    border-radius: 20px;
+
+    text-align: center;
+}
+
+.story-section[hidden] {
+    display: none !important;
+}
+
+.story-section > h2 {
+    color: var(--maroon);
+    font-size: 28px;
+    margin: 15px 0;
+}
+
+.story-section > p {
+    color: var(--brown);
+    font-size: 19px;
+    margin-bottom: 15px;
+}
+
+/* =========================================
+   STORY CARDS
+========================================= */
+
+.story-card {
+    background: #fffaf0;
+
+    border: 2px solid #d5b45e;
+    border-radius: 15px;
+
+    padding: 22px;
+    margin: 20px 0;
+
+    box-shadow: 0 4px 10px #00000015;
+}
+
+.story-card h3 {
+    color: var(--maroon);
+    font-size: 23px;
+    margin-bottom: 15px;
+}
+
+.story-card p {
+    color: var(--brown);
+    font-size: 20px;
+    line-height: 1.9;
+    white-space: pre-line;
+}
+
+/* =========================================
+   MOTIVATION CARD
+========================================= */
+
+.motivation-card {
+    background: linear-gradient(135deg, #f5e3b5, #e7c477);
+
+    border: 3px double var(--gold);
+    border-radius: 18px;
+
+    padding: 25px;
+    margin: 25px 0;
+}
+
+.motivation-card h2 {
+    color: var(--maroon);
+    font-size: 25px;
+    margin-bottom: 15px;
+}
+
+.motivation-card p {
+    color: var(--brown);
+    font-size: 21px;
+    font-weight: bold;
+    line-height: 1.8;
+}
+
+/* =========================================
+   NAME ENTRY PAGE
+========================================= */
+
+.name-body {
+    min-height: 100vh;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 20px;
+
+    background:
+        radial-gradient(circle at 15% 15%, #d4ae5a44, transparent 25%),
+        radial-gradient(circle at 85% 85%, #d4ae5a44, transparent 25%),
+        linear-gradient(135deg, #421321, #713044, #4b1b2a);
+}
+
+.name-screen {
+    width: 100%;
+    max-width: 650px;
+
+    text-align: center;
+}
+
+.name-card {
+    position: relative;
+
+    background: linear-gradient(145deg, #fff9e9, #f2e1bd);
+
+    padding: 40px 30px;
+
+    border: 5px double var(--gold);
+    border-radius: 150px 150px 25px 25px;
+
+    box-shadow:
+        0 0 0 7px #641e3222,
+        0 12px 30px #00000055;
+}
+
+/* Temple-inspired ornament */
+
+.name-card::before {
+    content: "❖  ✦  ❖";
+
+    display: block;
+
+    color: var(--gold);
+    font-size: 28px;
+    margin-bottom: 15px;
+}
+
+.name-card h1 {
+    color: var(--maroon);
+    font-size: 32px;
+    margin-bottom: 20px;
+}
+
+.name-card h2 {
+    color: #95651e;
+    font-size: 25px;
+    margin-bottom: 15px;
+}
+
+.name-welcome {
+    color: var(--brown);
+    font-size: 18px;
+}
+
+.name-card h3 {
+    color: var(--maroon);
+    font-size: 24px;
+    margin-top: 30px;
+}
+
+.name-card p {
+    color: var(--brown);
+    line-height: 1.7;
+}
+
+/* Name input */
+
+#visitorName {
+    width: 80%;
+    max-width: 350px;
+
+    padding: 14px;
+    margin: 15px 0;
+
+    background: #fffdf5;
+
+    border: 2px solid var(--gold);
+    border-radius: 10px;
+
+    font-size: 18px;
+    text-align: center;
+
+    outline: none;
+}
+
+#visitorName:focus {
+    border-color: var(--maroon);
+    box-shadow: 0 0 8px #c99a3b77;
+}
+
+#nameError {
+    color: #a51e2d;
+    min-height: 20px;
+}
+
+/* Name submit button */
+
+#submitName {
+    background: linear-gradient(135deg, #812b40, #4d1427);
+    color: white;
+
+    padding: 13px 35px;
+
+    border: 2px solid var(--gold);
+    border-radius: 30px;
+
+    font-size: 18px;
+    cursor: pointer;
+
+    transition: 0.2s;
+}
+
+#submitName:hover {
+    background: #a77a27;
+}
+
+/* =========================================
+   RESULT PAGE
+========================================= */
+
+.result-body {
+    min-height: 100vh;
+
+    padding: 25px 0;
+
+    background:
+        radial-gradient(circle at 10% 10%, #d8b66a44, transparent 25%),
+        radial-gradient(circle at 90% 90%, #d8b66a44, transparent 25%),
+        linear-gradient(135deg, #421321, #713044, #4b1b2a);
+}
+
+.result-screen {
+    position: relative;
+
+    width: 90%;
+    max-width: 1000px;
+
+    margin: 20px auto;
+    padding: 35px;
+
+    background: linear-gradient(135deg, #fff9e9, #f3e2bf);
+
+    border: 5px double var(--gold);
+    border-radius: 25px;
+
+    box-shadow:
+        0 0 0 8px #641e3222,
+        0 10px 30px #00000055;
+
+    text-align: center;
+}
+
+/* Top ornamental design */
+
+.result-screen::before {
+    content: "❖  ✦  ❖  ✦  ❖";
+
+    display: block;
+
+    color: var(--gold);
+    font-size: 22px;
+    letter-spacing: 8px;
+
+    margin-bottom: 20px;
+}
+
+.result-header {
+    background: #f4e5c6;
+
+    border: 3px double var(--gold);
+    border-radius: 18px;
+
+    padding: 25px;
+    margin-bottom: 25px;
+}
+
+.result-header h1 {
+    color: var(--maroon);
+    font-size: 32px;
+    margin-bottom: 15px;
+}
+
+.result-header h2 {
+    color: #94651f;
+    font-size: 25px;
+    margin-bottom: 12px;
+}
+
+.result-header p {
+    color: var(--brown);
+    font-size: 19px;
+    margin-bottom: 10px;
+}
+
+/* Result cards */
+
+.result-card {
+    background: #fff8e8;
+
+    border: 3px double var(--gold);
+    border-radius: 18px;
+
+    padding: 25px;
+    margin: 22px 0;
+
+    box-shadow: 0 5px 12px #00000015;
+}
+
+.result-card h2 {
+    color: var(--maroon);
+    font-size: 25px;
+    margin-bottom: 18px;
+}
+
+.result-card h3 {
+    color: #94651f;
+    font-size: 20px;
+    margin-bottom: 12px;
+}
+
+.result-card p {
+    color: var(--brown);
+    font-size: 21px;
+    line-height: 2;
+    white-space: pre-line;
+}
+
+/* Life lesson */
+
+.result-motivation {
+    background: linear-gradient(135deg, #f5e3b5, #e7c477);
+
+    border: 3px double var(--gold);
+    border-radius: 18px;
+
+    padding: 28px;
+    margin: 25px 0;
+}
+
+.result-motivation h2 {
+    color: var(--maroon);
+    font-size: 25px;
+    margin-bottom: 15px;
+}
+
+.result-motivation p {
+    color: var(--brown);
+    font-size: 22px;
+    font-weight: bold;
+    line-height: 1.8;
+}
+
+.thank-you {
+    color: var(--maroon);
+    font-size: 26px;
+    margin: 25px 0 12px;
+}
+
+.closing-text {
+    color: var(--brown);
+    font-size: 19px;
+    margin-bottom: 25px;
+}
+
+/* =========================================
+   RESULT BUTTONS
+========================================= */
+
+.result-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+    margin: 25px 0;
+}
+
+.play-again,
+.home-button {
+    border: 2px solid var(--gold);
+    border-radius: 30px;
+
+    padding: 14px 28px;
+
+    margin: 5px;
+
+    font-size: 18px;
+    font-weight: bold;
+
+    color: white;
+    cursor: pointer;
+
+    transition: 0.2s;
+}
+
+.play-again {
+    background: #38583d;
+}
+
+.home-button {
+    background: var(--maroon);
+}
+
+.play-again:hover,
+.home-button:hover {
+    background: #a77a27;
+    transform: translateY(-3px);
+}
+
+/* =========================================
+   COMMON BUTTON EFFECT
+========================================= */
+
+button {
+    font-family: inherit;
+}
+
+button:focus-visible {
+    outline: 3px solid var(--gold);
+    outline-offset: 3px;
+}
+
+/* =========================================
+   MOBILE RESPONSIVE DESIGN
+========================================= */
+
+@media screen and (max-width: 768px) {
+
+    .game-body {
+        padding: 10px 0;
+    }
+
+    .game-screen {
+        width: 95%;
+        padding: 18px;
+        margin: 10px auto;
+        border-radius: 20px;
+    }
+
+    .game-header h1 {
+        font-size: 27px;
+    }
+
+    .game-header h2 {
+        font-size: 18px;
+    }
+
+    .kural-info h3,
+    .answer-section h3 {
+        font-size: 21px;
+    }
+
+    .kural-info p {
+        font-size: 16px;
+    }
+
+    .word-tile {
+        font-size: 17px;
+        padding: 10px 15px;
+    }
+
+    #checkAnswer {
+        font-size: 19px;
+        padding: 12px 30px;
+    }
+
+    .story-card p {
+        font-size: 17px;
+    }
+
+    .story-section > h2 {
+        font-size: 23px;
+    }
+
+    .motivation-card p {
+        font-size: 18px;
+    }
+
+    .name-card {
+        padding: 35px 20px;
+        border-radius: 90px 90px 20px 20px;
+    }
+
+    .result-screen {
+        width: 94%;
+        padding: 18px;
+        margin: 10px auto;
+    }
+
+    .result-header h1 {
+        font-size: 25px;
+    }
+
+    .result-card {
+        padding: 18px;
+    }
+
+    .result-card p {
+        font-size: 17px;
+    }
+
+    .result-motivation p {
+        font-size: 18px;
+    }
+
+    .result-buttons {
+        flex-direction: column;
+    }
+
+    .play-again,
+    .home-button {
+        width: 90%;
+        margin: 8px auto;
+    }
+}
+
+/* =========================================
+   SMALL MOBILE SCREEN
+========================================= */
+
+@media screen and (max-width: 480px) {
+
+    .game-screen {
+        padding: 12px;
+    }
+
+    .kural-info,
+    .answer-section,
+    .story-section {
+        padding: 15px;
+    }
+
+    .word-tiles,
+    .answer-area {
+        gap: 10px;
+        padding: 12px;
+    }
+
+    .word-tile {
+        font-size: 15px;
+        padding: 9px 12px;
+    }
+
+    .game-header h1 {
+        font-size: 23px;
+    }
+
+    .name-card h1 {
+        font-size: 25px;
+    }
+
+    .name-card h2 {
+        font-size: 21px;
+    }
+
+    .name-card h3 {
+        font-size: 21px;
+    }
+
+    #visitorName {
+        width: 90%;
+    }
+
+    .result-card p {
+        font-size: 16px;
+    }
+}
+
+/* =========================================
+   DESKTOP - GAME SINGLE SCREEN
+========================================= */
+
+@media screen and (min-width: 769px) {
+
+    .game-body {
+        height: 100vh;
+        min-height: 100vh;
+
+        overflow: hidden;
+        padding: 10px 0;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .game-screen {
+        width: 92%;
+        max-width: 1100px;
+
+        height: calc(100vh - 30px);
+        min-height: 0;
+
+        margin: 0 auto;
+        padding: 18px 28px;
+
+        overflow: hidden;
+    }
+
+    .game-screen::before {
+        margin-bottom: 8px;
+    }
+
+    .game-header {
+        margin-bottom: 12px;
+    }
+
+    .game-header h1 {
+        font-size: 30px;
+        margin-bottom: 5px;
+    }
+
+    .game-header h2 {
+        font-size: 19px;
+    }
+
+    .kural-info {
+        padding: 15px;
+        margin-bottom: 12px;
+    }
+
+    .kural-info h3 {
+        font-size: 22px;
+        margin-bottom: 6px;
+    }
+
+    .kural-info p {
+        font-size: 16px;
+        margin-bottom: 10px;
+    }
+
+    .word-tiles {
+        min-height: 75px;
+        padding: 10px;
+        gap: 10px;
+    }
+
+    .word-tile {
+        font-size: 17px;
+        padding: 9px 16px;
+    }
+
+    .answer-section {
+        padding: 15px;
+        margin-bottom: 10px;
+    }
+
+    .answer-section h3 {
+        font-size: 21px;
+        margin-bottom: 10px;
+    }
+
+    .answer-area {
+        min-height: 75px;
+        padding: 10px;
+        gap: 10px;
+        margin-bottom: 12px;
+    }
+
+    #checkAnswer {
+        padding: 10px 30px;
+        font-size: 19px;
+    }
+
+    #result {
+        font-size: 18px;
+        margin-top: 8px;
+    }
+}
+/* =====================================
+   KURAL QUEST - COLOURFUL TRADITIONAL
+===================================== */
+
+.game-body {
+    background:
+        radial-gradient(circle at 10% 15%, #d6a84b 0%, transparent 25%),
+        radial-gradient(circle at 90% 20%, #24766b 0%, transparent 30%),
+        radial-gradient(circle at 15% 90%, #76345d 0%, transparent 30%),
+        radial-gradient(circle at 90% 85%, #315c80 0%, transparent 30%),
+        linear-gradient(135deg, #641e32, #164f49, #49305e);
+}
+
+.name-body {
+    background:
+        radial-gradient(circle at 15% 15%, #d9a441 0%, transparent 30%),
+        radial-gradient(circle at 85% 20%, #267c70 0%, transparent 30%),
+        radial-gradient(circle at 20% 90%, #783b61 0%, transparent 30%),
+        linear-gradient(135deg, #641e32, #234f70, #315c49);
+}
+
+.result-body {
+    background:
+        radial-gradient(circle at 10% 15%, #d6a84b 0%, transparent 28%),
+        radial-gradient(circle at 90% 15%, #267c70 0%, transparent 30%),
+        radial-gradient(circle at 15% 90%, #76345d 0%, transparent 30%),
+        radial-gradient(circle at 90% 90%, #315c80 0%, transparent 30%),
+        linear-gradient(135deg, #641e32, #164f49, #49305e);
+}
+
+/* Traditional golden decorations */
+
+.game-screen,
+.result-screen {
+    border: 5px double #d6a84b;
+}
+
+.name-card {
+    border: 5px double #d6a84b;
+}
+
+/* Story text readability */
+
+.story-card p,
+.result-card p {
+    font-size: 21px;
+    line-height: 2;
+}
